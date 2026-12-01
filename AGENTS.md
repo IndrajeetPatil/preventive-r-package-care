@@ -65,8 +65,10 @@ the build.
   with `eval=FALSE`. Declare every package an evaluated chunk uses in
   `DESCRIPTION`; `just install` and CI install R dependencies from it.
 - **Discoverability files.** Update `meta-tags.html` when the title,
-  description, or social card changes, and `llms.txt` / `llms-full.txt` (and
-  their `.well-known/` mirrors) when the content changes significantly.
+  description, or social card changes. Keep `llms-full.txt` in sync with the
+  deck's content in the same change, without asking: add, rewrite, or remove
+  its claims whenever a slide's claims change. Update `llms.txt` when the
+  topics change. Each `.well-known/` mirror stays identical to its root file.
 - **No new top-level files** without a clear reason; the structure is flat.
 
 ## Learn from mistakes
