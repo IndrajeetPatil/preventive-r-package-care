@@ -21,7 +21,7 @@ The slides discuss how to build such infrastructure:
 
 ## Running locally
 
-Install [just](https://github.com/casey/just) (`brew install just` on macOS), then install the dependencies and preview the slides locally:
+Install [R](https://www.r-project.org/), [Quarto](https://quarto.org/), and [just](https://github.com/casey/just) (`brew install just` on macOS), then install the dependencies and preview the slides locally:
 
 ```bash
 just install
