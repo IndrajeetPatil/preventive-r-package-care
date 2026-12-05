@@ -19,78 +19,30 @@ development more reliable and sustainable.**
 The slides discuss how to build such infrastructure:
 <https://www.indrapatil.com/preventive-r-package-care/>
 
-## Development
+## Running locally
 
-This project uses R 4.6.2 or later (declared in `DESCRIPTION`), [Quarto](https://quarto.org/) for rendering slides, and [just](https://github.com/casey/just) as a command runner.
-
-### Prerequisites
-
-```bash
-# Install just (macOS)
-brew install just
-```
-
-### Setup
+Install [R](https://www.r-project.org/), [Quarto](https://quarto.org/), and [just](https://github.com/casey/just) (`brew install just` on macOS), then install the dependencies and preview the slides locally:
 
 ```bash
 just install
+just preview
 ```
-
-### Just Commands
-
-```bash
-just help     # Show all available commands
-just install  # Install R dependencies and Quarto extensions
-just sync     # Alias for install
-just update   # Upgrade R dependencies to their latest versions
-just render   # Render slides to HTML
-just preview  # Start a live preview with auto-reload
-just open     # Alias for preview (live-reload dev server over localhost)
-just clean    # Remove generated files and caches
-just axe      # Preview with an accessibility report slide (accepts preview flags)
-just check    # Check the Quarto and R version setup
-just          # Install dependencies and start live-reload preview
-```
-
-The `just axe` command activates the `a11y` profile for Quarto's accessibility report.
-For a headless audit, run `just axe --no-browser --port 8860`, then open that URL in a browser.
-Inspect the report and each slide, including fragments, scroll view, and keyboard navigation.
-Normal renders omit the audit payload and report. Use
-`QUARTO_PROFILE=a11y quarto render index.qmd` for an audit build without a preview server.
-
-### Accessibility
-
-`just install` and the shared CI workflow install the latest
-[`quarto-revealjs-a11y`](https://github.com/mcanouil/quarto-revealjs-a11y) directly
-from upstream with `quarto add mcanouil/quarto-revealjs-a11y --no-prompt`.
-The extension handles browser zoom, slide isolation, focus indicators, link
-underlines, reduced motion, and screen-reader announcements.
-
-The `accessibility.html` helper handles scrollable code, slide-menu focus,
-and vertical-slide semantics. The extension's slide-menu patch and accessibility
-settings panel are disabled because they introduce ARIA and contrast failures.
-
-Use `just axe` to inspect slides, fragments, and menu panels in presentation and
-scroll views. Normal builds omit the axe checker.
-
-## Feedback
-
-Feedback and suggestions are welcome in [the issue tracker](https://github.com/IndrajeetPatil/preventive-r-package-care/issues).
 
 ## Acknowledgements
 
 All icons used in these slides have been taken from _Flaticon_
 (www.flaticon.com) by _freepikcompany_ (www.freepik.com). Huge thanks to
-them for making such fantastic resource freely available to the
-community!
+them for making such a fantastic resource freely available to the
+community! Third-party book covers and memes remain the property of their
+respective owners.
 
 ## Licence
 
 Although the current repository is published under [CC0 1.0 Universal
-(CC0 1.0)](https://creativecommons.org/publicdomain/zero/1.0/), this
-licence **does not** cover images in the `/media` folder. If you use
-them, you need to follow the attribution policy stated by _Flaticon_.
+(CC0 1.0)](LICENSE), this licence **does not** cover images in the `media/`
+folder. If you use them, you need to follow the attribution policy stated by
+_Flaticon_ and their respective copyright holders.
 
-### Read aloud
+## Feedback
 
-Requires Quarto 1.11.9 or newer. `just install` installs the [Read Aloud extension](https://github.com/IndrajeetPatil/quarto-read-aloud). Select the speaker icon to hear the current slide’s notes, or the stop icon to cancel. Changing slides also stops speech. Voice availability depends on your browser and operating system.
+Feedback and suggestions are welcome in [the issue tracker](https://github.com/IndrajeetPatil/preventive-r-package-care/issues).
