@@ -1,6 +1,6 @@
 # Preventive Care for R Packages
 
-[![Build and Deploy Presentation](https://github.com/IndrajeetPatil/preventive-r-package-care/actions/workflows/build-presentation.yaml/badge.svg)](https://github.com/IndrajeetPatil/preventive-r-package-care/actions/workflows/build-presentation.yaml)
+[![Build and Deploy Presentation](https://github.com/IndrajeetPatil/preventive-r-package-care/actions/workflows/build-presentation-r.yaml/badge.svg)](https://github.com/IndrajeetPatil/preventive-r-package-care/actions/workflows/build-presentation-r.yaml)
 
 <img src="media/preventive-care.webp" align="right" width="250" alt="A plant being watered" />
 
