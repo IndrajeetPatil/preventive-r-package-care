@@ -27,7 +27,11 @@ format:
     link-external-newwindow: true
 execute:
   echo: true
-keywords: ["software-engineering", "r-packages", "best-practices", "CRAN"]
+keywords:
+  - "software-engineering"
+  - "r-packages"
+  - "best-practices"
+  - "CRAN"
 description-meta: "A guide to sustainable R package development through automated checks for documentation, exception handling, portability, code quality, and dependencies, plus repository instructions, skills, and prompts for terminal-based coding agents."
 license: "CC0 1.0 Universal"
 pagetitle: "Preventive Care for R Packages"
