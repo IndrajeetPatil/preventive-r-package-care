@@ -13,6 +13,6 @@ on:
 
 jobs:
   check-link-rot:
-    uses: IndrajeetPatil/workflows/.github/workflows/check-link-rot.yaml@a3137dfd6b5a17e50c4f3a6a5f2432fde74da921 # v1.0.0
+    uses: IndrajeetPatil/workflows/.github/workflows/check-link-rot.yaml@1eed36835d5c28e0ebf29957e7cac7f8b6640c92 # v3.0.2
     permissions:
       contents: read
