@@ -19,6 +19,6 @@ BugReports: https://github.com/IndrajeetPatil/preventive-r-package-care/issues
 Depends:
     R (>= 4.6.2),
     fs (>= 2.1.0),
-    knitr (>= 1.52),
+    knitr (>= 1.53),
     lintr (>= 3.4.0),
     quarto (>= 1.5.1)
