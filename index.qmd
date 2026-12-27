@@ -107,6 +107,8 @@ Keep the larger purpose in view as we discuss individual tools. The goal is sust
 
 I will rely heavily on GitHub as the hosting platform and GitHub Actions as the CI/CD framework. Even if you use neither, the broader takeaways should still be relevant. You can implement the necessary checks with your preferred tech stack.
 
+The linked workflows from my own `workflows` repository are examples to adapt: they run only in my repositories, so copy the steps you need instead of calling them.
+
 :::
 
 <br>
@@ -1623,7 +1625,7 @@ knitr::include_graphics("media/robot.webp")
 
 ::: {.column width='90%'}
 
-Use [GHA workflow](https://github.com/IndrajeetPatil/workflows/blob/main/.github/workflows/check-link-rot.yaml) to check for bad URLs on each commit.
+Use [GHA workflow](https://github.com/IndrajeetPatil/workflows/blob/main/.github/workflows/check-link-rot.yaml) to check for bad URLs with [`lychee`](https://lychee.cli.rs/) on each commit. Also run it on a weekly schedule, because links break even when your repository doesn't change.
 
 :::
 
@@ -1637,7 +1639,7 @@ Use [GHA workflow](https://github.com/IndrajeetPatil/workflows/blob/main/.github
 
 - If `{urlchecker}` finds dead URLs in `.html`/`.md` files, you will need to update `.Rmd`/`.qmd` files and then regenerate the docs. Otherwise, you will keep wondering why `urlchecker::url_update()` isn't fixing the links.
 
-- There can be false positives sometimes because a server is temporarily down. Re-triggering the workflow can help. If a site persistently refuses automated requests, exclude that URL in a [`lychee.toml`](https://github.com/IndrajeetPatil/statsExpressions/blob/e604de9de204ee91fceb1c898618a8d63469280e/lychee.toml) file instead of letting the whole check fail or switching it off.
+- There can be false positives sometimes because a server is temporarily down. Re-triggering the workflow can help. If a site persistently refuses automated requests, exclude that URL in a [`lychee.toml`](https://github.com/IndrajeetPatil/preventive-r-package-care/blob/3d3312105eab8fdbf694d632a87c2cbdbd5192e9/lychee.toml) file instead of letting the whole check fail or switching it off.
 
 :::
 
@@ -2829,35 +2831,14 @@ Use [GHA workflow](https://github.com/IndrajeetPatil/workflows/blob/main/.github
 
 :::{style="font-size: 20px;"}
 
-:::: {.columns}
+This workflow can be overwhelming at first as it can detect thousands of lints. If so, start with the [`lint-changed-files` workflow](https://github.com/r-lib/actions/blob/v2-branch/examples/lint-changed-files.yaml), which reports lints **only** in files changed in a Pull Request. This is an easier and less disheartening way to clean lints.
 
-::: {.column width='60%'}
-
-This workflow can be overwhelming at first as it can detect thousands of lints. It includes two parallel jobs: a full-package lint (runs on every push and PR) and a `lint-changed-files` job (runs only on PRs).
-
-The `lint-changed-files` job fails if lints are found **only** in files that changed in a Pull Request. This is an easier and less disheartening way to clean lints.
-
-:::
-
-::: {.column width='40%'}
+In either workflow, set this environment variable to make lints fail the job:
 
 ```yaml
-# `lint` job (push & PRs)
 env:
   LINTR_ERROR_ON_LINT: true
 ```
-
-<br>
-
-```yaml
-# `lint-changed-files` job (PRs only)
-env:
-  LINTR_ERROR_ON_LINT: true
-```
-
-:::
-
-::::
 
 :::
 
@@ -2958,7 +2939,7 @@ knitr::include_graphics("media/robot.webp")
 
 ::: {.column width='90%'}
 
-Use [GHA workflow](https://github.com/IndrajeetPatil/workflows/blob/main/.github/workflows/prek.yml) to detect any problems with non-R code on each commit. You can specify the hooks relevant to you in a [prek config file](https://github.com/IndrajeetPatil/statsExpressions/blob/main/prek.toml).
+Use [GHA workflow](https://github.com/IndrajeetPatil/workflows/blob/main/.github/workflows/prek.yml) to detect any problems with non-R code on each commit. You can specify the hooks relevant to you in a [prek config file](https://github.com/IndrajeetPatil/statsExpressions/blob/1c8cada736c51a0da15ef36ad596c8a4ea38293f/prek.toml).
 
 :::
 
@@ -3138,7 +3119,7 @@ knitr::include_graphics("media/toolbox.webp")
 
 ::: {.column width='90%'}
 
-[CodSpeed](https://codspeed.io/) counts simulated CPU work instead of wall-clock time, so results stay comparable on noisy CI runners. List commands that exercise the main API in [`codspeed.yml`](https://github.com/IndrajeetPatil/statsExpressions/blob/e604de9de204ee91fceb1c898618a8d63469280e/codspeed.yml):
+[CodSpeed](https://codspeed.io/) counts simulated CPU work instead of wall-clock time, so results stay comparable on noisy CI runners. List commands that exercise the main API in [`codspeed.yml`](https://github.com/IndrajeetPatil/statsExpressions/blob/1c8cada736c51a0da15ef36ad596c8a4ea38293f/codspeed.yml):
 
 ```yaml
 benchmarks:
@@ -3168,7 +3149,7 @@ knitr::include_graphics("media/robot.webp")
 
 ::: {.column width='90%'}
 
-Use [GHA workflow](https://github.com/IndrajeetPatil/workflows/blob/main/.github/workflows/r-benchmarks.yaml) to run these commands and compare each PR with `main`. Grant the caller `id-token: write`, so results upload without a stored token.
+Use [GHA workflow](https://github.com/IndrajeetPatil/workflows/blob/main/.github/workflows/r-benchmarks.yaml) to run these commands on each release PR and compare the results with the previous release before submitting to CRAN. Grant the caller `id-token: write`, so results upload without a stored token.
 
 :::
 
@@ -3188,7 +3169,7 @@ Use [GHA workflow](https://github.com/IndrajeetPatil/workflows/blob/main/.github
 
 
 ::: {.notes}
-CPU simulation measures the work a command performs rather than the time a shared runner happens to take, which keeps comparisons between a pull request and the main branch stable. Benchmark a small set of representative calls to the main functions, and keep their names and inputs stable so that the history stays comparable.
+CPU simulation measures the work a command performs rather than the time a shared runner happens to take, which keeps comparisons between runs stable. Running the benchmarks only on release pull requests saves compute, but then the comparison with the previous release has to be made deliberately. Benchmark a small set of representative calls to the main functions, and keep their names and inputs stable so that the history stays comparable.
 :::
 
 # Dependency management {#dependency}
@@ -3476,12 +3457,15 @@ knitr::include_graphics("media/robot.webp")
 
 ::: {.column width='90%'}
 
-Use [GHA workflow](https://github.com/IndrajeetPatil/workflows/blob/main/.github/workflows/R-CMD-check.yaml) with `hard: true` to run this check on each PR. Its dependency cache is kept separate, so suggested packages cannot leak in.
+Use [GHA workflow](https://github.com/IndrajeetPatil/workflows/blob/main/.github/workflows/R-CMD-check.yaml) to run this check on each PR. Install only hard dependencies plus the checking tools, and keep a separate cache, so suggested packages cannot leak in.
 
 ```yaml
-uses: IndrajeetPatil/workflows/.github/workflows/R-CMD-check.yaml@main
-with:
-  hard: true
+- uses: r-lib/actions/setup-r-dependencies@<commit-sha> # vX.Y.Z
+  with:
+    dependencies: '"hard"'
+    cache-version: hard-deps-1
+    extra-packages: any::knitr, any::rcmdcheck, any::rmarkdown, any::testthat
+    needs: check
 ```
 
 :::
@@ -3713,9 +3697,9 @@ You can use a few or all of the following options to reduce the frequency with w
 
 - Run workflows only when a PR is marked "Ready for Review".
 
-- Run slower checks such as spelling and link rot on weekly or monthly schedules once their baseline is green.
+- Match the trigger to the check: spelling takes seconds, so it can run on each commit, while link rot also needs a schedule.
 
-- Run some workflows only when ready for a new release.
+- Run expensive workflows, such as [benchmarks](https://github.com/IndrajeetPatil/statsExpressions/blob/1c8cada736c51a0da15ef36ad596c8a4ea38293f/.github/workflows/r-benchmarks.yaml), only when ready for a new release.
 
 - Cancel [workflows in progress](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency) if a new commit is made.
 
@@ -4106,7 +4090,7 @@ Put an [`AGENTS.md`](https://learn.chatgpt.com/docs/agent-configuration/agents-m
 
 ::: {.column width='32%'}
 
-**For [an R package](https://github.com/IndrajeetPatil/statsExpressions/blob/e604de9de204ee91fceb1c898618a8d63469280e/AGENTS.md):**
+**For [an R package](https://github.com/IndrajeetPatil/statsExpressions/blob/1c8cada736c51a0da15ef36ad596c8a4ea38293f/AGENTS.md):**
 
 ```markdown
 # AGENTS.md
@@ -4159,7 +4143,7 @@ Add `scripts/`, `references/`, or templates to use only when needed.
 
 ::: {.column width='50%'}
 
-**A skill for [preparing a CRAN release](https://github.com/IndrajeetPatil/statsExpressions/blob/e604de9de204ee91fceb1c898618a8d63469280e/.agents/skills/create-release/SKILL.md):**
+**A skill for [preparing a CRAN release](https://github.com/IndrajeetPatil/statsExpressions/blob/1c8cada736c51a0da15ef36ad596c8a4ea38293f/.agents/skills/create-release/SKILL.md):**
 
 ```markdown
 ---
@@ -4197,12 +4181,14 @@ A skill can describe when a maintenance procedure applies and how to carry it ou
 
 ::: {.column width='50%'}
 
-Keep [recurring requests](https://github.com/IndrajeetPatil/statsExpressions/tree/e604de9de204ee91fceb1c898618a8d63469280e/.github/prompts) in plain Markdown files in the repository:
+Keep [recurring requests](https://github.com/IndrajeetPatil/statsExpressions/tree/1c8cada736c51a0da15ef36ad596c8a4ea38293f/.github/prompts) in plain Markdown files in the repository:
 
 ```text
 .github/prompts/
+├── address-issues.md
 ├── address-review.md
-└── simplify-codebase.md
+├── simplify-codebase.md
+└── update-deps.md
 ```
 
 Describe the requested change, its scope, and the expected result in the file. Point to a skill for any procedure instead of repeating it.
