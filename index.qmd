@@ -105,7 +105,7 @@ Keep the larger purpose in view as we discuss individual tools. The goal is sust
 
 ## It's not about the tools
 
-I will rely heavily on GitHub as the hosting platform and GitHub Actions as the CI/CD framework. Even if you use neither, the broader takeaways should still be relevant. You can implement the necessary checks with preferred tech stack.
+I will rely heavily on GitHub as the hosting platform and GitHub Actions as the CI/CD framework. Even if you use neither, the broader takeaways should still be relevant. You can implement the necessary checks with your preferred tech stack.
 
 :::
 
@@ -3109,7 +3109,7 @@ knitr::include_graphics("media/robot.webp")
 
 ::: {.column width='90%'}
 
-Use [GHA workflow](https://github.com/r-lib/styler/blob/main/.github/workflows/touchstone-comment.yaml) for benchmarking PRs and detecting any performance regressions.
+Use [GHA workflow](https://github.com/r-lib/styler/blob/main/.github/workflows/touchstone-receive.yaml) for benchmarking PRs and detecting any performance regressions.
 
 :::
 
@@ -3590,7 +3590,7 @@ knitr::include_graphics("media/problem-solved.webp")
 
 
 ::: {.notes}
-Reverse-dependency checks examine how a proposed change affects packages that use yours. They provide evidence about downstream impact before the change reaches a release.
+A change in a dependency can break your package without any commit on your side. Upstream maintainers may check their reverse dependencies, but those checks do not cover every package or every test, so look for these breakages yourself.
 :::
 
 ## Detecting breakages early {.smaller}
